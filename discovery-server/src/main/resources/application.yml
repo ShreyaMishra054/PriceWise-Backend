@@ -1,5 +1,6 @@
 server:
-  port: 8761
+  address: 0.0.0.0
+  port: ${PORT:8761}
 
 spring:
   application:
@@ -7,12 +8,12 @@ spring:
 
 eureka:
   instance:
-    hostname: localhost
+    hostname: ${RENDER_EXTERNAL_HOSTNAME:${EUREKA_INSTANCE_HOSTNAME:localhost}}
   client:
     register-with-eureka: false
     fetch-registry: false
     service-url:
-      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+      defaultZone: ${EUREKA_URL:http://${eureka.instance.hostname}:${server.port}/eureka/}
   server:
     wait-time-in-ms-when-sync-empty: 0
     response-cache-update-interval-ms: 3000
